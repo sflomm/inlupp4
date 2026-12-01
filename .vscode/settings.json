@@ -1,0 +1,10 @@
+{
+    "java.project.referencedLibraries": [
+        "/home/simon/calculator/Calculator/junit-platform-console-standalone-1.8.1.jar"
+    ],
+    "java.project.sourcePaths": [
+        ".",
+        "src",
+        "classes"
+    ]
+}
