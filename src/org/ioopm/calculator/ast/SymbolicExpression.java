@@ -30,6 +30,11 @@ public abstract class SymbolicExpression {
     throw new RuntimeException("getName() called on expression with no operator");
   }
 
+    public String toString()
+  {
+    throw new RuntimeException("ToString() called on object that is not allowed");
+  }
+
   /**
    * Returns the operator priority of this expression.
    * @return 0 by default

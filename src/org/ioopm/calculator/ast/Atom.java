@@ -1,5 +1,5 @@
 package org.ioopm.calculator.ast;
 
 public abstract class Atom extends SymbolicExpression {
-  Environment vars;
+  // not needed: Environment vars; - class is purely used for grouping
 }

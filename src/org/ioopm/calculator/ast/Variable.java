@@ -9,7 +9,10 @@ public class Variable extends Atom
   */
   public Variable(String identifier)
   {
-    this.identifier = identifier;
+    if (identifier == null) {
+      throw new IllegalArgumentException("Invalid identifier");
+    }
+    this.identifier = identifier;   
   }
 
   /**
