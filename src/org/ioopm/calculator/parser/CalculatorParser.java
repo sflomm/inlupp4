@@ -62,7 +62,7 @@ public class CalculatorParser {
         }
 
         if (this.st.ttype == this.st.TT_WORD) { // vilken typ det senaste tecken vi lÃ¤ste in hade.
-            if (this.st.sval.equals("Quit") || this.st.sval.equals("Vars") || this.st.sval.equals("Clear")) { // sval = string Variable
+            if (this.st.sval.equals("Quit") || this.st.sval.equals("Vars") || this.st.sval.equals("vars") || this.st.sval.equals("Clear")) { // sval = string Variable
                 result = command();
             } else {
                 result = assignment(); // gÃ¥r vidare med uttrycket.
