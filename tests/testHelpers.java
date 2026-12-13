@@ -64,6 +64,11 @@ public abstract class testHelpers {
 void checkinvalidtoString(SymbolicExpression e) {
     assertThrows(RuntimeException.class, () -> e.toString());
 }
+
+void checkinvalidEval(SymbolicExpression e) {
+    assertThrows(RuntimeException.class, () -> e.eval(env));
+}
+
    static SymbolicExpression parse(String input) throws IOException {
         return parser.parse(input);
     }

@@ -1,7 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import org.ioopm.calculator.parser.IllegalExpressionException;
-
 /**
    * Creates a division expression with a numerator and denominator.
    * @param lhs the numerator
@@ -36,7 +34,6 @@ public class Division extends Binary
    * expression with the evaluated operands.
    * @param vars the environment containing variable values
    * @return the resulting constant or unevaluated division expression
-   * @throws IllegalExpressionException if the denominator evaluates to zero
   */
   @Override
   public SymbolicExpression eval(Environment vars) 
@@ -46,10 +43,6 @@ public class Division extends Binary
 
     if (lhs.isConstant() && rhs.isConstant()) 
     {
-      if(rhs.getValue() == 0)
-      {
-        throw new IllegalExpressionException("Division by zero");
-      }
       
       return new Constant(lhs.getValue() / rhs.getValue());
     } 

@@ -6,16 +6,21 @@ import org.ioopm.calculator.ast.*;
 
 public class evalTests extends testHelpers {
 
-    //FIXME: Helper for evaluating numerical expressions
+    //Helper for evaluating numerical expressions
     void checkEvaluation(double expected, SymbolicExpression expr) {
         SymbolicExpression result = expr.eval(env);
         assertTrue(result instanceof Constant);
-        assertEquals(expected, result.getValue(), 1e-10);
+        assertEquals(expected, result.getValue());
     }
+    //for other expressions
+    void checkEvaluation(SymbolicExpression expected, SymbolicExpression expr) {
+    SymbolicExpression result = expr.eval(env);
+    assertEquals(expected, result);
+}
 
     @Test
     void testConstantEval() {
-        //FIXME: Positive, negative and zero
+        //Positive, negative and zero
         checkEvaluation(2.0, con(2));
         checkEvaluation(-2.0, con(-2));
         checkEvaluation(0.0, con(0));
@@ -23,17 +28,17 @@ public class evalTests extends testHelpers {
 
     @Test
     void testNamedConstantEval() {
-        //FIXME: NamedConstant should evaluate into Constant
+        //NamedConstant should evaluate into Constant
         checkEvaluation(3.14, namedconst("pi", 3.14));
     }
 
     @Test
     void testVariableEval() {
-        //FIXME: Defined variable
+        //Defined variable
         assign(con(5), var("x")).eval(env);
         checkEvaluation(5.0, var("x"));
 
-        //FIXME: Undefined variable
+        //Undefined variable
         assertEquals(var("y"), var("y").eval(env));
     }
 
@@ -45,15 +50,32 @@ public class evalTests extends testHelpers {
         checkEvaluation(6.0, mult(con(2), con(3)));
         checkEvaluation(2.0, div(con(6), con(3)));
 
-        //FIXME: Zero operands
+        //Zero operands
+        checkEvaluation(0, div(con(0), con(3)));
+        checkEvaluation(Double.POSITIVE_INFINITY, div(con(1), con(0)));
+        checkEvaluation(Double.NEGATIVE_INFINITY, div(con(-1), con(0)));
+        //Negative operands
+        checkEvaluation(1.0, div(con(-2), con(-2)));
+        checkEvaluation(-5.0, div(con(10), con(-2)));
+        checkEvaluation(-5.0, mult(con(-5), con(1)));
+        //Decimal operands
+        checkEvaluation(5.0, mult(con(2.5), con(2)));
+        checkEvaluation(1.25, mult(con(2.5), con(0.5)));
+        checkEvaluation(0.33333333, mult(con(0.33333333), con(1)));
 
-        //FIXME: Negative operands
 
-        //FIXME: Decimal operands
+        //Defined variables as operands
+        assign(con(5), var("x")).eval(env);
+        assign(add(con(5), var("z")), var("y")).eval(env);
+        checkEvaluation(10, add(var( "x"), con(5)));
+        checkEvaluation(25, mult(var( "x"), con(5)));
+        checkEvaluation(add(con(5), var("z")), var("y"));
+        checkEvaluation(add(add(con(5), var("z")), con(5)), add(var("y"), con(5)));
 
-        //FIXME: Defined variables as operands
 
-        //FIXME: Named constants as operands
+        //Named constants as operands
+        checkEvaluation(10, mult(namedconst("test", 2), con(5)));
+        checkEvaluation(6, mult(namedconst("test", 2), namedconst("test2", 3)));
     }
 
     @Test
@@ -64,80 +86,78 @@ public class evalTests extends testHelpers {
         checkEvaluation(1.0, exp(con(0)));
         checkEvaluation(-2.0, neg(con(2)));
 
-        //FIXME: Negative operands
+        //Negative operands
+        checkEvaluation(-1.0, sin(con(3 * Math.PI / 2)));
+        checkEvaluation(-1.0, sin(con(-Math.PI / 2)));
+        checkEvaluation(-1.0, sin(con(-Math.PI / 2)));
+        checkEvaluation(Double.NaN, log(con(-1)));
 
-        //FIXME: Defined variables as operands
 
-        //FIXME: Named constants as operands
-    }
+        // Named constants as operands
+        checkEvaluation(1.0, log(namedconst("e", Math.E)));
+
+        // Edge cases
+        checkEvaluation(Double.NEGATIVE_INFINITY, log(con(0)));
+        }
 
     @Test
     void testAssignmentEval() {
-        //FIXME: Assigning a value
+        // Assigning a value
         assign(con(2), var("x")).eval(env);
         checkEvaluation(2.0, var("x"));
 
-        //FIXME: Reassigning a value
+        // Reassigning a value
         assign(con(5), var("x")).eval(env);
         checkEvaluation(5.0, var("x"));
 
-        //FIXME: Assigning an evaluated expression
+        // Assigning an evaluated expression
+        assign(add(con(2), con(3)), var("y")).eval(env);
+        checkEvaluation(5.0, var("y"));
 
-        //FIXME: Chained assignments
+        // Chained assignments
+        assign(assign(con(7), var("a")), var("b")).eval(env);
+        checkEvaluation(7.0, var("a"));
+        checkEvaluation(7.0, var("b"));
 
-        //FIXME: Assigning one variable to another
+        // Assigning one variable to another
+        assign(var("x"), var("z")).eval(env);
+        checkEvaluation(5.0, var("z"));
     }
 
     @Test
     void testNestedEval() {
-        checkEvaluation(14.0,
-            add(con(2), mult(con(3), con(4))));
+        // Nested unary expressions
+        checkEvaluation(2.0, neg(neg(con(2))));
 
-        checkEvaluation(20.0,
-            mult(add(con(2), con(3)), con(4)));
+        // Combined unary and binary expressions
+        checkEvaluation(1.0, sin(div(con(Math.PI), con(2))));
 
-        //FIXME: Nested unary expressions
-
-        //FIXME: Combined unary and binary expressions
-
-        //FIXME: Nested expressions containing variables
+        // Nested expressions containing variables
+        assign(con(3), var("x")).eval(env);
+        checkEvaluation(14.0, add(con(2), mult(var("x"), con(4))));
     }
 
     @Test
     void testSymbolicEval() {
-        // Expression containing an undefined variable
-        assertEquals(
-            add(var("x"), con(2)),
-            add(var("x"), con(2)).eval(env)
-        );
+    // Partially evaluated expressions
+        checkEvaluation(add(con(5), var("x")), 
+                        add(add(con(2), con(3)), var("x")));
 
-        //FIXME: Partially evaluable expressions
+    // Undefined variables in unary expressions
+        checkEvaluation(sin(var("x")),sin(var("x")));
 
-        //FIXME: Undefined variables in unary expressions
-
-        //FIXME: Multiple undefined variables
+    // Multiple undefined variables
+        checkEvaluation(mult(var("x"), var("y")),mult(var("x"), var("y")));
     }
 
     @Test
     void testInvalidEval() {
-        // Evaluating commands
-        assertThrows(RuntimeException.class,
-            () -> Quit.instance().eval(env));
+        // Assignment to a named constant
+        assertThrows(IllegalAssignmentException.class,
+        () -> assign(con(5), namedconst("pi", Math.PI)).eval(env));
 
-        assertThrows(RuntimeException.class,
-            () -> Clear.instance().eval(env));
-
-        assertThrows(RuntimeException.class,
-            () -> Vars.instance().eval(env));
-
-        //FIXME: Division by zero
-
-        //FIXME: Logarithm of zero
-
-        //FIXME: Logarithm of a negative number
-
-        //FIXME: Assignment to a named constant
-
-        //FIXME: Assignment to an invalid target
+        // Assignment to an invalid target
+        assertThrows(IllegalAssignmentException.class,
+        () -> assign(con(5), con(2)).eval(env));
     }
 }

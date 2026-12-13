@@ -33,9 +33,11 @@ public class Assignment extends Binary
     SymbolicExpression lhs = super.getLhs().eval(vars);
     SymbolicExpression rhs = super.getRhs();
 
-    if(rhs.isNamedConstant())
+    if (rhs.isNamedConstant())
     {
       throw new IllegalAssignmentException("Error: cannot redefine named constant '" + rhs.toString() + "'");
+    } else if (lhs.isConstant() && rhs.isConstant()) {
+      throw new IllegalAssignmentException("Error: cannot assign constant to constant");
     }
 
     Variable var = (Variable) super.getRhs();
