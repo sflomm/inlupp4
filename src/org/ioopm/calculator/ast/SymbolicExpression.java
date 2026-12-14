@@ -10,6 +10,8 @@ public abstract class SymbolicExpression {
   public void setParent(SymbolicExpression parent) {
     this.parent = parent;
   }
+
+    public abstract SymbolicExpression accept(Visitor v);
   
   /**
    * Indicates whether this expression is a constant.
@@ -53,13 +55,6 @@ public abstract class SymbolicExpression {
   {
     throw new RuntimeException("getvalue() called on expression which is not a constant");
   }
-
-  /**
-   * Evaluates this symbolic expression using the supplied environment.
-   * @param vars the environment containing variable values
-   * @return the evaluated expression
-  */
-  public abstract SymbolicExpression eval(Environment vars);
 
 
   /**

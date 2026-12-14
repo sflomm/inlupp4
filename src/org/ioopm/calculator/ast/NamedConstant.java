@@ -15,6 +15,22 @@ public class NamedConstant extends Atom
     this.identifier = identifier;
     this.value = value;
   }
+/**
+ * returns the identifier of the named constant.
+ * @return this identifier
+ */
+  @Override
+public String toString() {
+    return this.identifier;
+}
+
+/** 
+ * 
+*/
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
 
   /**
    * Indicates that this expression is a named constant.
@@ -67,23 +83,5 @@ public class NamedConstant extends Atom
     /// access a private field of other!
     return this.value == other.value && this.identifier.equals(other.identifier);
   }
-  
-  /**
-   * Evaluates this named constant into a "normal" constant.
-   * @param vars the environment used for evaluation
-   * @return a Constant containing the value of this named constant
-  */
-  @Override
-  public SymbolicExpression eval(Environment vars) 
-  {
-    return new Constant(this.value);
-  } 
 
-  /**
-   * Returns the identifier of this named constant.
-   * @return the name of the named constant
-  */
-  public String toString() {
-    return String.valueOf(this.identifier);
-  }
 }

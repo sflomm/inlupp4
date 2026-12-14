@@ -12,6 +12,11 @@ public class Assignment extends Binary
     super(lhs, rhs);
   }
 
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
+
   /**
    * Returns the assignment operator, "=".
    * @return the string "="
@@ -19,30 +24,5 @@ public class Assignment extends Binary
   public String getName()
   {
     return "=";
-  }
-
-  /**
-   * Evaluates the left-hand expression and assigns its value to the right-hand variable.
-   * @param vars the environment in which the variable is stored
-   * @return the evaluated left-hand expression
-   * @throws IllegalAssignmentException if the assignment attempts to redefine a named constant
-  */
-  @Override
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression lhs = super.getLhs().eval(vars);
-    SymbolicExpression rhs = super.getRhs();
-
-    if (rhs.isNamedConstant())
-    {
-      throw new IllegalAssignmentException("Error: cannot redefine named constant '" + rhs.toString() + "'");
-    } else if (lhs.isConstant() && rhs.isConstant()) {
-      throw new IllegalAssignmentException("Error: cannot assign constant to constant");
-    }
-
-    Variable var = (Variable) super.getRhs();
-
-    vars.put(var, lhs);
-    return lhs; 
   }
 }

@@ -10,6 +10,11 @@ public class Log extends Unary
     super(expr);
   }
 
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
+
   /**
    * Returns the name of the logarithm function, "log".
    * @return the string "log"
@@ -25,25 +30,5 @@ public class Log extends Unary
   */
   public int getPriority() {
     return 3;
-  }
-
-  /**
-   * Evaluates the logarithm expression if its operand is a constant. Otherwise, returns a new 
-   * logarithm expression with the evaluated operand.
-   * @param vars the environment containing variable values
-   * @return the resulting constant or unevaluated logarithm expression
-  */
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression expr = super.getExpr().eval(vars);
-
-    if (expr.isConstant()) 
-    {
-      return new Constant(Math.log(expr.getValue()));
-    } 
-    else 
-    {
-      return new Log(expr);
-    }
   }
 }

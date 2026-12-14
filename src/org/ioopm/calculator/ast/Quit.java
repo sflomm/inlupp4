@@ -12,5 +12,10 @@ public class Quit extends Command
   public static Quit instance() 
   {
     return theInstance;
-  }  
+  } 
+  
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
 }

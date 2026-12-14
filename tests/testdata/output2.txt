@@ -6,7 +6,7 @@ b + 1.0
 2.0
 b + 1.0
 2.0 * x
-({a=1.0, b=2.0, c=b + 1.0, ans=2.0 * x, y=2.0 * x})
+(Variables: a = 1.0, ans = 2.0 * x, b = 2.0, c = b + 1.0, y = 2.0 * x)
 Error: Expected number
 Error: Unexpected '('
-Illegal expression, try again
+Infinity

@@ -12,6 +12,11 @@ public class Multiplication extends Binary
     super(lhs, rhs);
   }
 
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
+
   /**
    * Returns the multiplication operator, "*".
    * @return the string "*"
@@ -27,27 +32,5 @@ public class Multiplication extends Binary
   */
   public int getPriority() {
     return 2;
-  }
-
-  /**
-   * Evaluates the multiplication if both operands are constants. Otherwise, returns a new 
-   * multiplication expression with the evaluated operands.
-   * @param vars the environment containing variable values
-   * @return the resulting constant or unevaluated multiplication expression
-  */
-  @Override
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression lhs = super.getLhs().eval(vars);
-    SymbolicExpression rhs = super.getRhs().eval(vars);
-
-    if (lhs.isConstant() && rhs.isConstant()) 
-    {
-      return new Constant(lhs.getValue() * rhs.getValue());
-    } 
-    else 
-    {
-      return new Multiplication(lhs, rhs);
-    }
   }
 }

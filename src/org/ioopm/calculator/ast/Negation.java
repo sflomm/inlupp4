@@ -11,6 +11,11 @@ public class Negation extends Unary
     super(expr);
   }
 
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
+
   /**
    * Returns the negation operator, "-".
    * @return the string "-"
@@ -26,26 +31,5 @@ public class Negation extends Unary
   */
   public int getPriority() {
     return 3;
-  }
-
-  /**
-   * Evaluates the negation if its operand is a constant. Otherwise, returns a new negation 
-   * expression with the evaluated operand.
-   * @param vars the environment containing variable values
-   * @return the resulting constant or unevaluated negation expression
-  */
-  @Override
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression expr = super.getExpr().eval(vars);
-
-    if (expr.isConstant()) 
-    {
-      return new Constant(-expr.getValue());
-    } 
-    else 
-    {
-      return new Negation(expr);
-    }
   }
 }

@@ -12,6 +12,11 @@ public class Subtraction extends Binary
     super(lhs, rhs);
   }
 
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
+
   /**
    * Returns the subtraction operator, "-".
    * @return the string "-"
@@ -27,26 +32,5 @@ public class Subtraction extends Binary
   */
   public int getPriority() {
     return 1;
-  }
-
-  /**
-   * Evaluates the subtraction if both operands are constants. Otherwise, returns a new 
-   * subtraction expression with the evaluated operands.
-   * @param vars the environment containing variable values
-   * @return the resulting constant or unevaluated subtraction expression
-  */
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression lhs = super.getLhs().eval(vars);
-    SymbolicExpression rhs = super.getRhs().eval(vars);
-
-    if (lhs.isConstant() && rhs.isConstant()) 
-    {
-      return new Constant(lhs.getValue() - rhs.getValue());
-    } 
-    else 
-    {
-      return new Subtraction(lhs, rhs);
-    }
   }
 }

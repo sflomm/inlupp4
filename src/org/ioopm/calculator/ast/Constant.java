@@ -11,6 +11,11 @@ public class Constant extends Atom {
     this.value = value;
   }
 
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
+
   /**
    * Indicates that this expression is a constant.
    * @return true
@@ -62,22 +67,6 @@ public class Constant extends Atom {
     /// access a private field of other!
     return this.value == other.value;
   }
-  
-  // public SymbolicExpression eval(Environment vars) 
-  // {
-  //   return this;
-  // } 
-
-  /**
-   * Evaluates this constant.
-   * @param vars the environment used for evaluation
-   * @return this constant
-  */
-  @Override 
-  public Constant eval(Environment vars) 
-  {
-    return this;
-  } 
 
   /**
    * Returns the value as a string.

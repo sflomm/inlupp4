@@ -11,6 +11,11 @@ public class Sin extends Unary  {
     super(expr);
   }
 
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
+
   /**
    * Returns the name of the sine function, "sin".
    * @return the string "sin"
@@ -26,26 +31,6 @@ public class Sin extends Unary  {
   */
   public int getPriority() {
     return 3;
-  }
-
-  /**
-   * Evaluates the sine expression if its operand is a constant. Otherwise, returns a new sine 
-   * expression with the evaluated operand.
-   * @param vars the environment containing variable values
-   * @return the resulting constant or unevaluated sine expression
-  */
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression expr = super.getExpr().eval(vars);
-
-    if (expr.isConstant()) 
-    {
-      return new Constant(Math.sin(expr.getValue()));
-    } 
-    else 
-    {
-      return new Sin(expr);
-    }
   }
 }
 

@@ -12,6 +12,11 @@ public class Exp extends Unary
     super(expr);
   }
 
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
+
   /**
    * Returns the name of the exponential function, "exp".
    * @return the string "exp"
@@ -27,26 +32,5 @@ public class Exp extends Unary
   */
   public int getPriority() {
     return 3;
-  }
-
-  /**
-   * Evaluates the exponential expression if its operand is a constant. Otherwise, returns a new 
-   * exponential expression with the evaluated operand.
-   * @param vars the environment containing variable values
-   * @return the resulting constant or unevaluated exponential expression
-  */
-  @Override
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression expr = super.getExpr().eval(vars);
-
-    if (expr.isConstant()) 
-    {
-      return new Constant(Math.exp(expr.getValue()));
-    } 
-    else 
-    {
-      return new Exp(expr);
-    }
   }
 }

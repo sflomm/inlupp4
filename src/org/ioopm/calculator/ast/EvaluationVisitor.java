@@ -1,0 +1,185 @@
+package org.ioopm.calculator.ast;
+
+
+public class EvaluationVisitor implements Visitor {
+    private Environment env = null;
+
+    public SymbolicExpression evaluate(SymbolicExpression topLevel, Environment env) {
+        this.env = env;
+        return topLevel.accept(this);
+    }
+
+    //Binary
+    
+    public SymbolicExpression visit(Addition n) {
+        // Visit the left hand side and right hand side subexpressions
+        SymbolicExpression left = n.getLhs().accept(this);
+        SymbolicExpression right = n.getRhs().accept(this);
+
+        if (left.isConstant() && right.isConstant()) {
+            return new Constant(left.getValue() + right.getValue());
+        } else {
+            return new Addition(left, right);
+        }
+    }
+
+     @Override
+    public SymbolicExpression visit(Subtraction n) {
+    SymbolicExpression lhs = n.getLhs().accept(this);
+    SymbolicExpression rhs = n.getRhs().accept(this);
+
+    if (lhs.isConstant() && rhs.isConstant()) {
+        return new Constant(lhs.getValue() - rhs.getValue());
+    } else {
+        return new Subtraction(lhs, rhs);
+    }
+}
+
+    @Override
+    public SymbolicExpression visit(Multiplication n) {
+    SymbolicExpression lhs = n.getLhs().accept(this);
+    SymbolicExpression rhs = n.getRhs().accept(this);
+
+    if (lhs.isConstant() && rhs.isConstant()) {
+        return new Constant(lhs.getValue() * rhs.getValue());
+    } else {
+        return new Multiplication(lhs, rhs);
+    }
+}
+
+    @Override
+    public SymbolicExpression visit(Division n) {
+    SymbolicExpression lhs = n.getLhs().accept(this);
+    SymbolicExpression rhs = n.getRhs().accept(this);
+
+    if (lhs.isConstant() && rhs.isConstant()) {
+        return new Constant(lhs.getValue() / rhs.getValue());
+    } else {
+        return new Division(lhs, rhs);
+    }
+}
+
+    @Override
+    public SymbolicExpression visit(Assignment n) {
+    SymbolicExpression lhs = n.getLhs().accept(this);
+    SymbolicExpression rhs = n.getRhs();
+
+    if (rhs.isNamedConstant()) {
+        throw new IllegalAssignmentException(
+            "Error: cannot redefine named constant '" + rhs.toString() + "'"
+        );
+    } else if (lhs.isConstant() && rhs.isConstant()) {
+        throw new IllegalAssignmentException(
+            "Error: cannot assign constant to constant"
+        );
+    }
+
+    Variable var = (Variable) rhs;
+
+    env.put(var, lhs);
+    return lhs;
+}
+
+    //Unary
+
+    @Override
+    public SymbolicExpression visit(Negation n) {
+        SymbolicExpression expr = n.getExpr().accept(this);
+
+        if (expr.isConstant()) {
+            return new Constant(-expr.getValue());
+        }
+
+        return new Negation(expr);
+    }
+
+    @Override
+    public SymbolicExpression visit(Sin n) {
+        SymbolicExpression expr = n.getExpr().accept(this);
+
+        if (expr.isConstant()) {
+            return new Constant(Math.sin(expr.getValue()));
+        }
+
+        return new Sin(expr);
+    }
+
+    @Override
+    public SymbolicExpression visit(Cos n) {
+        SymbolicExpression expr = n.getExpr().accept(this);
+
+        if (expr.isConstant()) {
+            return new Constant(Math.cos(expr.getValue()));
+        }
+
+        return new Cos(expr);
+    }
+
+    @Override
+    public SymbolicExpression visit(Exp n) {
+        SymbolicExpression expr = n.getExpr().accept(this);
+
+        if (expr.isConstant()) {
+            return new Constant(Math.exp(expr.getValue()));
+        }
+
+        return new Exp(expr);
+    }
+
+    @Override
+    public SymbolicExpression visit(Log n) {
+    SymbolicExpression expr = n.getExpr().accept(this);
+
+    if (expr.isConstant()) {
+        return new Constant(Math.log(expr.getValue()));
+    }
+
+    return new Log(expr);
+}
+
+    //Atoms
+
+    @Override
+    public SymbolicExpression visit(Constant n) {
+        return n;
+    }
+
+    @Override
+    public SymbolicExpression visit(NamedConstant n) {
+        return new Constant(n.getValue());
+    }
+
+    @Override
+    public SymbolicExpression visit(Variable n) {
+        SymbolicExpression value = env.get(n);
+
+        if (value != null) {
+            return value;
+        }
+
+        return n;
+    }
+
+    //Commands
+
+    @Override
+    public SymbolicExpression visit(Quit n) {
+        throw new UnsupportedOperationException(
+            "Quit cannot be evaluated"
+        );
+    }
+
+    @Override
+    public SymbolicExpression visit(Clear n) {
+        throw new UnsupportedOperationException(
+            "Clear cannot be evaluated"
+        );
+    }
+
+    @Override
+    public SymbolicExpression visit(Vars n) {
+        throw new UnsupportedOperationException(
+            "Vars cannot be evaluated"
+        );
+}
+}

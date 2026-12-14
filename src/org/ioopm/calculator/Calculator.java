@@ -1,5 +1,5 @@
 package org.ioopm.calculator;
-
+import org.ioopm.calculator.ast.EvaluationVisitor;
 import java.io.IOException;
 import java.util.Scanner;
 import org.ioopm.calculator.ast.Environment;
@@ -27,6 +27,7 @@ public class Calculator {
 
         final CalculatorParser parser = new CalculatorParser();
         final Environment store = new Environment();
+        final EvaluationVisitor evaluator = new EvaluationVisitor();
         Scanner scanner = new Scanner(System.in);
 
         int expressionsEntered = 0;
@@ -86,7 +87,7 @@ public class Calculator {
                 Environment backup = new Environment(store);
 
                 try {
-                    SymbolicExpression ans = result.eval(store);
+                    SymbolicExpression ans = evaluator.evaluate(result, store);
                     Variable v = new Variable("ans");
 
                     store.put(v, ans);

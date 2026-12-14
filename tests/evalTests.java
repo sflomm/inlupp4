@@ -1,6 +1,7 @@
 package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.Test;
 import org.ioopm.calculator.ast.*;
 
@@ -8,13 +9,13 @@ public class evalTests extends testHelpers {
 
     //Helper for evaluating numerical expressions
     void checkEvaluation(double expected, SymbolicExpression expr) {
-        SymbolicExpression result = expr.eval(env);
+        SymbolicExpression result = evaluator.evaluate(expr, env);
         assertTrue(result instanceof Constant);
         assertEquals(expected, result.getValue());
     }
     //for other expressions
     void checkEvaluation(SymbolicExpression expected, SymbolicExpression expr) {
-    SymbolicExpression result = expr.eval(env);
+    SymbolicExpression result = evaluator.evaluate(expr, env);
     assertEquals(expected, result);
 }
 
@@ -35,11 +36,11 @@ public class evalTests extends testHelpers {
     @Test
     void testVariableEval() {
         //Defined variable
-        assign(con(5), var("x")).eval(env);
+         evaluator.evaluate(assign(con(5), var("x")), env);
         checkEvaluation(5.0, var("x"));
 
         //Undefined variable
-        assertEquals(var("y"), var("y").eval(env));
+         checkEvaluation(var("y"), var("y"));
     }
 
     @Test
@@ -65,8 +66,8 @@ public class evalTests extends testHelpers {
 
 
         //Defined variables as operands
-        assign(con(5), var("x")).eval(env);
-        assign(add(con(5), var("z")), var("y")).eval(env);
+        evaluator.evaluate(assign(con(5), var("x")), env);
+        evaluator.evaluate(assign(add(con(5), var("z")), var("y")), env);
         checkEvaluation(10, add(var( "x"), con(5)));
         checkEvaluation(25, mult(var( "x"), con(5)));
         checkEvaluation(add(con(5), var("z")), var("y"));
@@ -103,24 +104,24 @@ public class evalTests extends testHelpers {
     @Test
     void testAssignmentEval() {
         // Assigning a value
-        assign(con(2), var("x")).eval(env);
+        evaluator.evaluate(assign(con(2), var("x")), env);
         checkEvaluation(2.0, var("x"));
 
         // Reassigning a value
-        assign(con(5), var("x")).eval(env);
+        evaluator.evaluate(assign(con(5), var("x")), env);
         checkEvaluation(5.0, var("x"));
 
         // Assigning an evaluated expression
-        assign(add(con(2), con(3)), var("y")).eval(env);
+        checkEvaluation(5.0, assign(add(con(2), con(3)), var("y")));
         checkEvaluation(5.0, var("y"));
 
         // Chained assignments
-        assign(assign(con(7), var("a")), var("b")).eval(env);
+        checkEvaluation(7.0, assign(assign(con(7), var("a")), var("b")));
         checkEvaluation(7.0, var("a"));
         checkEvaluation(7.0, var("b"));
 
         // Assigning one variable to another
-        assign(var("x"), var("z")).eval(env);
+        evaluator.evaluate(assign(var("x"), var("z")), env);
         checkEvaluation(5.0, var("z"));
     }
 
@@ -133,7 +134,7 @@ public class evalTests extends testHelpers {
         checkEvaluation(1.0, sin(div(con(Math.PI), con(2))));
 
         // Nested expressions containing variables
-        assign(con(3), var("x")).eval(env);
+        checkEvaluation(3.0, assign(con(3), var("x")));
         checkEvaluation(14.0, add(con(2), mult(var("x"), con(4))));
     }
 
@@ -154,10 +155,10 @@ public class evalTests extends testHelpers {
     void testInvalidEval() {
         // Assignment to a named constant
         assertThrows(IllegalAssignmentException.class,
-        () -> assign(con(5), namedconst("pi", Math.PI)).eval(env));
+        () -> evaluator.evaluate(assign(con(5), namedconst("pi", Math.PI)), env));
 
         // Assignment to an invalid target
         assertThrows(IllegalAssignmentException.class,
-        () -> assign(con(5), con(2)).eval(env));
+        () -> evaluator.evaluate(assign(con(5), con(2)), env));
     }
 }

@@ -27,6 +27,7 @@ public abstract class testHelpers {
 
     static CalculatorParser parser;
     static Environment env;
+    static EvaluationVisitor evaluator = new EvaluationVisitor();
 
     public interface UnaryOperation {
         SymbolicExpression apply(SymbolicExpression e);
@@ -66,7 +67,7 @@ void checkinvalidtoString(SymbolicExpression e) {
 }
 
 void checkinvalidEval(SymbolicExpression e) {
-    assertThrows(RuntimeException.class, () -> e.eval(env));
+    assertThrows(RuntimeException.class, () -> evaluator.evaluate(e, env));
 }
 
    static SymbolicExpression parse(String input) throws IOException {

@@ -13,4 +13,9 @@ public class Clear extends Command
   {
     return theInstance;
   }  
+
+  @Override
+public SymbolicExpression accept(Visitor v) {
+    return v.visit(this);
+}
 }
