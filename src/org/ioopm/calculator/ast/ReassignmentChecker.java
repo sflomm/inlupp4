@@ -12,6 +12,9 @@ public class ReassignmentChecker implements Visitor{
         this.error = null;
         this.seenAssignments.clear();
         expression.accept(this);
+        if (this.error != null) {
+             System.out.println(this.error);
+        }
         return this.error == null;
     }
 

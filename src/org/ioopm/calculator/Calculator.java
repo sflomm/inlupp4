@@ -12,6 +12,8 @@ import org.ioopm.calculator.ast.SymbolicExpression;
 import org.ioopm.calculator.parser.CalculatorParser;
 import org.ioopm.calculator.parser.IllegalExpressionException;
 import org.ioopm.calculator.parser.SyntaxErrorException;
+import org.ioopm.calculator.ast.ReassignmentChecker;
+
 import org.ioopm.calculator.ast.NamedConstantChecker;
 
 public class Calculator {
@@ -30,6 +32,7 @@ public class Calculator {
         final Environment store = new Environment();
         final EvaluationVisitor evaluator = new EvaluationVisitor();
         NamedConstantChecker checker = new NamedConstantChecker();
+        ReassignmentChecker reassigncheck = new ReassignmentChecker();
         Scanner scanner = new Scanner(System.in);
 
         int expressionsEntered = 0;
@@ -89,7 +92,7 @@ public class Calculator {
                 Environment backup = new Environment(store);
 
                 try {
-                    if (!checker.check(result)) {
+                    if (!checker.check(result) || !reassigncheck.check(result)) {
                          continue;
                     }
                     SymbolicExpression ans = evaluator.evaluate(result, store);

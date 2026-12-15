@@ -7,6 +7,9 @@ public class NamedConstantChecker implements Visitor {
     public boolean check(SymbolicExpression expression) {
         this.error = null;
         expression.accept(this);
+        if (this.error != null) {
+             System.out.println(this.error);
+        }
         return this.error == null;
     }
 
