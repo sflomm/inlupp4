@@ -2,12 +2,12 @@ package org.ioopm.calculator.ast;
 
 
 public class EvaluationVisitor implements Visitor {
-    private Environment env = null;
+        private ScopeEnvironment env;
 
-    public SymbolicExpression evaluate(SymbolicExpression topLevel, Environment env) {
-        this.env = env;
-        return topLevel.accept(this);
-    }
+    public SymbolicExpression evaluate(SymbolicExpression expr, Environment env) {
+    this.env = new ScopeEnvironment(env);
+    return expr.accept(this);
+}
 
     //Binary
     
@@ -182,4 +182,9 @@ public class EvaluationVisitor implements Visitor {
             "Vars cannot be evaluated"
         );
 }
-}
+
+    @Override
+    public SymbolicExpression visit(Scope n) {
+            return n.getExpr();
+        }
+    }
