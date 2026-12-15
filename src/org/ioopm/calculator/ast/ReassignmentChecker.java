@@ -41,6 +41,7 @@ public class ReassignmentChecker implements Visitor{
 
     public SymbolicExpression visit(Division d) {
         d.getLhs().accept(this);
+        d.getRhs().accept(this);
         return null;
     }
 
