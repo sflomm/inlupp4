@@ -2,6 +2,8 @@ package org.ioopm.calculator.parser;
 
 import org.ioopm.calculator.ast.*;
 
+import src.org.ioopm.calculator.parser.SyntaxErrorException;
+
 import java.io.StreamTokenizer;
 import java.io.StringReader;
 import java.io.IOException;
@@ -150,7 +152,6 @@ public class CalculatorParser {
         return result;
     }
 
-
     /**
      * Checks wether the token read is an addition or subtraction
      * and then continue on with the right hand side of operator
@@ -212,6 +213,16 @@ public class CalculatorParser {
      */
     private SymbolicExpression primary() throws IOException {
         SymbolicExpression result;
+        if (this.st.ttype == '{') {
+            this.st.nextToken();
+            result = assignment();
+            /// This captures unbalanced brackets
+            if (this.st.nextToken() != '}') {
+                throw new SyntaxErrorException("expected '}'");
+            }
+            result = new Scope(result);
+        }
+
         if (this.st.ttype == '(') {
             this.st.nextToken();
             result = assignment();

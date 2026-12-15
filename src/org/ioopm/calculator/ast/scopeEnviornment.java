@@ -1,34 +1,29 @@
-// import java.util.Deque;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-// public class scopeEnviornment extends Environment {
-//     private Deque<Environment> stack;
-//     scopeEnviornment() {
-//         1 + x, 1 + x
-//      };
+public class scopeEnviornment {
+    private Deque<Scope> environments;
+    public scopeEnviornment() {
+        this.environments = new ArrayDeque<Scope>();
+        }
 
-     
+    @Override 
+    Scope get(Scope current) {
+        this.
+    }
 
-//     {{1 = x} + x}
+    @Override 
+    void put() {
+        return;
+    }
 
+    void push() {
+        return;
+    }
 
-
-//     @Override 
-//     void get() {
-//         return;
-//     }
-
-//     @Override 
-//     void put() {
-//         return;
-//     }
-
-//     void push() {
-//         return;
-//     }
-
-//     void pop() {
-//         return;
-//     }
+    void pop() {
+        return;
+    }
 
     
-// }
+}
