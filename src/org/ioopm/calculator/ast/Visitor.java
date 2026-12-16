@@ -17,4 +17,5 @@ public interface Visitor {
     public SymbolicExpression visit(Vars n);
     public SymbolicExpression visit(NamedConstant n);
     public SymbolicExpression visit(Scope v);
+    public SymbolicExpression visit(Conditional v);
 }

@@ -121,4 +121,12 @@ public class ReassignmentChecker implements Visitor{
     public SymbolicExpression visit(Vars v) {
         return null;
     }
+    @Override
+    public SymbolicExpression visit(Conditional c) {
+        c.getLhs().accept(this);
+        c.getRhs().accept(this);
+        c.getThenBranch().accept(this);
+        c.getElseBranch().accept(this);
+        return c;
+    }
 }

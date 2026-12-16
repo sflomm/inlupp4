@@ -1,5 +1,6 @@
 package org.ioopm.calculator.ast;
 
+import org.ioopm.calculator.parser.IllegalExpressionException;
 
 public class EvaluationVisitor implements Visitor {
         private ScopeEnvironment env;
@@ -190,4 +191,50 @@ public class EvaluationVisitor implements Visitor {
     env.popEnvironment();
         return result;
 }
+    @Override
+    public SymbolicExpression visit(Conditional c) {
+        /*
+        SymbolicExpression lhs = c.getLhs();
+        SymbolicExpression rhs = c.getRhs();
+        String op = c.getOp();
+        SymbolicExpression thenBranch = c.getThenBranch();
+        SymbolicExpression elseBranch = c.getElseBranch();
+        */
+        SymbolicExpression lhsVal = c.getLhs().accept(this);
+        SymbolicExpression rhsVal = c.getRhs().accept(this);
+
+        if (!lhsVal.isConstant() || !rhsVal.isConstant()) {
+        throw new IllegalExpressionException("Error: cannot compare unbound variable");
+    }
+        double left = lhsVal.getValue();
+        double right = rhsVal.getValue();
+        String op = c.getOp();
+
+        boolean cond;
+        switch (op) {
+            case "<":
+                cond = left < right;
+                break;
+            case ">":
+                cond = left > right;
+                break;
+            case "<=":
+                cond = left <= right;
+                break;
+            case ">=":
+                cond = left >= right;
+                break;
+            case "==":
+                cond = left == right;
+                break;
+        
+            default: throw new IllegalExpressionException("Error: unknown operator '" + op + "'");
+                //break;
+        }
+        if (cond) {
+        return c.getThenBranch().accept(this);
+    } else {
+        return c.getElseBranch().accept(this);
+    }
+    }
 }
