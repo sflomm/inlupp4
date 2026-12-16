@@ -24,6 +24,19 @@ public class CalculatorParser {
     private static String LOG = "log";
     private static String EXP = "exp";
     private static char ASSIGNMENT = '=';
+    private static String IF = "if";
+    private static String ELSE = "else";
+    private static String CONDITIONAL_ONE = "==";
+    private static String CONDITIONAL_TWO = "<=";
+    private static String CONDITIONAL_THREE = ">=";
+    private static char CONDITIONAL_FOUR = '>';
+    private static char CONDITIONAL_FIVE = '<';
+
+
+
+
+
+
 
     // unallowerdVars is used to check if variabel name that we
     // want to assign new meaning to is a valid name eg 3 = Quit
