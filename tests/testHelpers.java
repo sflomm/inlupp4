@@ -14,15 +14,11 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Disabled;
 
 public abstract class testHelpers {
-
-    @BeforeAll
-    public static void initParser() {
-        parser = new CalculatorParser();
-    }
-
+    
     @BeforeEach 
     public void initEnviroment() {
        env = new Environment();
+        parser = new CalculatorParser();
     }
 
     static CalculatorParser parser;

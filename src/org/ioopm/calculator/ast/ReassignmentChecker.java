@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class ReassignmentChecker implements Visitor{
-    private final Set<String> seenAssignments = new HashSet<>();
+    private Set<String> seenAssignments = new HashSet<>();
 
     private String error;
 
@@ -96,6 +96,17 @@ public class ReassignmentChecker implements Visitor{
     public SymbolicExpression visit(Variable v) {
         return null;
     }
+    
+
+    public SymbolicExpression visit(Scope s) {
+    Set<String> previous = this.seenAssignments;
+    this.seenAssignments = new HashSet<>();
+
+    s.getExpr().accept(this);
+
+    this.seenAssignments = previous;
+    return null;
+}
 
     //Commands
 

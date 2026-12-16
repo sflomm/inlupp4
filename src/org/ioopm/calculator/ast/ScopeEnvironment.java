@@ -1,39 +1,45 @@
+package org.ioopm.calculator.ast;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Iterator;
 
-public class ScopeEnvironment {
+public class ScopeEnvironment extends Environment {
+
     private final Deque<Environment> environments;
+
     public ScopeEnvironment(Environment env) {
-        this.environments = new ArrayDeque<Environment>();
+        this.environments = new ArrayDeque<>();
+        this.environments.addLast(env);
+    }
+
+    @Override
+    public SymbolicExpression get(Object key) {
+        Iterator<Environment> it = environments.descendingIterator();
+
+        while (it.hasNext()) {
+            Environment env = it.next();
+
+            if (env.containsKey(key)) {
+                return env.get(key);
+            }
         }
 
-    @Override 
-    SymbolicExpression get() {
-            Iterator<Environment> it = environments.descendingIterator();
-            Environment current 
-            return null;
+        return null;
     }
 
-    if (environments.contains(var)) {
-        return environments.get(var);
-    }
-}
-return null;
+    @Override
+    public SymbolicExpression put(Variable key, SymbolicExpression value) {
+        return environments.getLast().put(key, value);
     }
 
-    @Override 
-    void put(Scope scope) {
-        return;
+    public void pushEnvironment() {
+        environments.addLast(new Environment());
     }
 
-    void push() {
-        return;
+    public void popEnvironment() {
+        if (environments.size() > 1) {
+            environments.removeLast();
+        }
     }
-
-    void pop() {
-        return;
-    }
-
-    
 }

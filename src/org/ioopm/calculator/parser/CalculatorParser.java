@@ -1,9 +1,5 @@
 package org.ioopm.calculator.parser;
-
 import org.ioopm.calculator.ast.*;
-
-import src.org.ioopm.calculator.parser.SyntaxErrorException;
-
 import java.io.StreamTokenizer;
 import java.io.StringReader;
 import java.io.IOException;
@@ -223,7 +219,7 @@ public class CalculatorParser {
             result = new Scope(result);
         }
 
-        if (this.st.ttype == '(') {
+        else if (this.st.ttype == '(') {
             this.st.nextToken();
             result = assignment();
             /// This captures unbalanced parentheses!

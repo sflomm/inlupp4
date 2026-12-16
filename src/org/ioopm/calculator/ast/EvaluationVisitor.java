@@ -184,7 +184,10 @@ public class EvaluationVisitor implements Visitor {
 }
 
     @Override
-    public SymbolicExpression visit(Scope n) {
-            return n.getExpr();
-        }
-    }
+    public SymbolicExpression visit(Scope s) {
+    env.pushEnvironment();
+    SymbolicExpression result = s.getExpr().accept(this);
+    env.popEnvironment();
+        return result;
+}
+}

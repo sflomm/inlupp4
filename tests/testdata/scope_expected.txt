@@ -1,0 +1,9 @@
+Welcome to the parser!
+2.0
+1.0 + x
+1.0
+3.0
+10.0
+1.0
+x
+1.0

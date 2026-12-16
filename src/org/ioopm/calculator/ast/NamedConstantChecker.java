@@ -106,4 +106,10 @@ public class NamedConstantChecker implements Visitor {
     public SymbolicExpression visit(Vars v) {
         return null;
     }
+
+    @Override 
+    public SymbolicExpression visit(Scope s) {
+    s.getExpr().accept(this);
+    return null;
+}
 }
