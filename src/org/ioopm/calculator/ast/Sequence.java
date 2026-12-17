@@ -1,6 +1,8 @@
 package org.ioopm.calculator.ast;
 
-public class Sequence extends SymbolicExpression {
+import java.util.ArrayList;
 
+public class Sequence extends SymbolicExpression {
+    private ArrayList<SymbolicExpression> body;
     
 }

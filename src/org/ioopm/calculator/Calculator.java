@@ -64,6 +64,10 @@ public class Calculator {
                 continue;
             }
 
+            if (result.isFunctionDeclaration()){
+
+            }
+
             // Commands
             if (result.isCommand()) {
                 if (result == Quit.instance()) {

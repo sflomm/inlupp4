@@ -39,7 +39,8 @@ public class CalculatorParser {
         "Vars",
         "Clear",
         "if",
-        "else"));
+        "else",
+        "end"));
 
     /**
      * Used to parse the inputted string by the Calculator program
@@ -220,6 +221,9 @@ public class CalculatorParser {
      */
     private SymbolicExpression primary() throws IOException {
         SymbolicExpression result;
+        if (this.st.ttype == this.st.TT_WORD && function.equals(this.st.sval)){
+            
+        }
         if (this.st.ttype == this.st.TT_WORD && IF.equals(this.st.sval)) {
             this.st.nextToken();
         if (this.st.ttype != this.st.TT_WORD) {
