@@ -5,7 +5,8 @@ import java.util.ArrayList;
 public class FunctionCall extends SymbolicExpression{
     private String identifier;
     private ArrayList<SymbolicExpression> arguments;
-    public FunctionCall(String identifier){
+    public FunctionCall(String identifier, ArrayList<SymbolicExpression> arguments){
+        this.arguments = arguments;
         this.identifier = identifier;
     }
     @Override

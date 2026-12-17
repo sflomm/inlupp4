@@ -6,6 +6,7 @@ import org.ioopm.calculator.ast.*;
 import org.ioopm.calculator.parser.IllegalExpressionException;
 import org.ioopm.calculator.parser.SyntaxErrorException;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class functionTests extends testHelpers {
@@ -15,10 +16,10 @@ public class functionTests extends testHelpers {
 
     @Test
     void testParserFunctionCall() throws IOException {
-        SymbolicExpression parsed = parser.parse("max(5, 7)");
+        SymbolicExpression parsed = parser.parse("function max() if x < y {y} else {x} end");
         SymbolicExpression expected = new FunctionCall(
             "max",
-            List.of(new Constant(5), new Constant(7))
+            new ArrayList<>(List.of(new Constant(5), new Constant(7)))
         );
         assertEquals(expected, parsed);
     }
