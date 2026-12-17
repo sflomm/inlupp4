@@ -1,5 +1,7 @@
 package org.ioopm.calculator;
 import org.ioopm.calculator.ast.EvaluationVisitor;
+import org.ioopm.calculator.ast.FunctionDeclaration;
+
 import java.io.IOException;
 import java.util.Scanner;
 import org.ioopm.calculator.ast.Environment;
@@ -7,6 +9,7 @@ import org.ioopm.calculator.ast.IllegalAssignmentException;
 import org.ioopm.calculator.ast.Quit;
 import org.ioopm.calculator.ast.Vars;
 import org.ioopm.calculator.ast.Clear;
+import org.ioopm.calculator.ast.End;
 import org.ioopm.calculator.ast.Variable;
 import org.ioopm.calculator.ast.SymbolicExpression;
 import org.ioopm.calculator.parser.CalculatorParser;
@@ -31,9 +34,13 @@ public class Calculator {
         final CalculatorParser parser = new CalculatorParser();
         final Environment store = new Environment();
         final EvaluationVisitor evaluator = new EvaluationVisitor();
+        final declaredFunctions declaredFunctions = new declaredFunctions(); 
         NamedConstantChecker checker = new NamedConstantChecker();
         ReassignmentChecker reassigncheck = new ReassignmentChecker();
         Scanner scanner = new Scanner(System.in);
+
+        boolean functionMode = false;
+        FunctionDeclaration currentFunction = null;
 
         int expressionsEntered = 0;
         int successfullyEvaluated = 0;
@@ -64,8 +71,36 @@ public class Calculator {
                 continue;
             }
 
-            if (result.isFunctionDeclaration()){
+            if(result instanceof FunctionDeclaration){
+                if (functionMode) {
+                    System.out.println("Error: Nested function declarations");
+                    continue;
+                }
 
+                currentFunction = (FunctionDeclaration) result;
+                functionMode = true;
+                continue;
+            }
+
+            if (result instanceof End) {
+            if (!functionMode) {
+                System.out.println("Error: Unexpected end");
+                continue;
+            }
+
+    // TODO: Validate the function declaration
+
+    store.addFunction(currentFunction.getName(), currentFunction);
+
+    currentFunction = null;
+    functionMode = false;
+    continue;
+}
+
+if (functionMode) {
+    currentFunction.getBody().add(result);
+    continue;
+}
             }
 
             // Commands

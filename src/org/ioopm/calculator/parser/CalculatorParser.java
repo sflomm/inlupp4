@@ -221,7 +221,8 @@ public class CalculatorParser {
      */
     private SymbolicExpression primary() throws IOException {
         SymbolicExpression result;
-        if (this.st.ttype == this.st.TT_WORD && function.equals(this.st.sval)){
+        SymbolicExpression function_name = identifier();
+        if (this.st.ttype == this.st.TT_WORD && !declaredFunctions.containsKey(function_name)){
             
         }
         if (this.st.ttype == this.st.TT_WORD && IF.equals(this.st.sval)) {

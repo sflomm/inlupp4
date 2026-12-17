@@ -1,5 +1,8 @@
 package org.ioopm.calculator.ast;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.ioopm.calculator.parser.IllegalExpressionException;
 
 public class EvaluationVisitor implements Visitor {
@@ -237,4 +240,44 @@ public class EvaluationVisitor implements Visitor {
         return c.getElseBranch().accept(this);
     }
     }
+    @Override
+    public SymbolicExpression visit(FunctionCall f) {
+    FunctionDeclaration declaration = env.getFunction(f.getName());
+
+    List<Variable> parameters = declaration.getParameters();
+    List<SymbolicExpression> arguments = f.getArguments();
+
+    // Evaluate arguments in the calling scope
+    List<SymbolicExpression> evaluatedArgs = new ArrayList<>();
+
+    for (SymbolicExpression arg : arguments) {
+        evaluatedArgs.add(arg.accept(this));
+    }
+
+    env.pushEnvironment();
+
+    try {
+        // Bind arguments to local parameters
+        for (int i = 0; i < parameters.size(); i++) {
+            env.put(parameters.get(i), evaluatedArgs.get(i));
+        }
+
+        // Evaluate the function body
+        return declaration.getBody().accept(this);
+    } finally {
+        env.pop();
+    }
+}
+    public SymbolicExpression visit(FunctionDeclaration d){
+        //env.addFunction(d);
+        return d;
+    }
+    
+    public SymbolicExpression visit(End e){
+        return e;
+        //return d;
+        //visit(FunctionDeclaration);
+    }
+
+
 }

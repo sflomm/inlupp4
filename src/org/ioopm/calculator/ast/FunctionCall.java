@@ -20,4 +20,7 @@ public class FunctionCall extends SymbolicExpression{
     public String toString(){
         return this.identifier;
     }
+    public ArrayList<SymbolicExpression> getArguments(){
+        return this.arguments;
+    }
 }
