@@ -29,6 +29,8 @@ public class CalculatorParser {
     private static String CONDITIONAL_THREE = ">=";
     private static char CONDITIONAL_FOUR = '>';
     private static char CONDITIONAL_FIVE = '<';
+    private static String FUNCTION = "function";
+    private static String END = "end";
 
     // unallowerdVars is used to check if variabel name that we
     // want to assign new meaning to is a valid name eg 3 = Quit
@@ -287,44 +289,7 @@ public class CalculatorParser {
     result = new Conditional(lhs, op, rhs, thenBranch, elseBranch);
     return result;
 }
-        /*
-        if(this.st.ttype == this.st.TT_WORD){
-            if (st.sval.equals(IF)){
-                this.st.nextToken();
-                if(this.st.ttype == this.st.TT_WORD){
-                    SymbolicExpression variable_One = identifier();
-                    Variable lhs = new Variable(variable_One.toString());
-                    this.st.nextToken();
-                        String op;
-                    if (this.st.ttype == '<') {
-                        this.st.nextToken();
-                    if (this.st.ttype == '=') {
-                        op = "<=";
-                        }
-                    } else {this.st.pushBack();
-                        op = "<";
-                        }
-                    } else if(this.st.ttype == '>'){
-                        this.st.nextToken();
-                    if (this.st.ttype == '=') {
-                        op = ">=";} else {
-                    this.st.pushBack();
-                    op = ">";
-                }
-                    }else if(this.st.ttype == '='){
-                        this.st.nextToken();
-                        if(this.st.ttype == '='){
-                            op = "==";
-                        } else {
-                            this.st.pushBack();
-                            throw new SyntaxErrorException("Expected comparison operator, got '='");
-                        }
-                        }else{throw new SyntaxErrorException("Expected comparator");}
-                    }
-                    }
-            }else{throw new SyntaxErrorException("expected variable");}
-        }
-             */
+
         if (this.st.ttype == '{') {
             this.st.nextToken();
             result = assignment();
